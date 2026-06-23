@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>피코 2 WH로 만드는 AI·IoT 9 프로젝트</title>
+<meta name="description" content="Arm Education의 Raspberry Pi Pico Projects for Schools를 Pico 2 WH + Pimoroni Explorer Base 기준으로 한국어화한 교재 — 버튼·센서·데이터·IoT·상태기계·AI 얼굴인식·캡스톤까지 복사해 바로 쓰는 MicroPython 코드 모음.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+<style>
+:root{
+  --bg:#ffffff; --fg:#37352f; --muted:#7b7872; --line:#ededec;
+  --sidebar:#fbfbfa; --code-bg:#f7f6f3; --radius:10px;
+  --font:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'SFMono-Regular',ui-monospace,Menlo,Consolas,'D2Coding',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--font);color:var(--fg);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.ilink{color:#3b47c2;text-decoration:underline;text-underline-offset:2px;font-weight:600;}
+.ilink:hover{color:#5b6cf0;}
+.layout{display:flex;max-width:1180px;margin:0 auto;}
+.sidebar{position:sticky;top:0;height:100vh;width:280px;flex:0 0 280px;overflow-y:auto;
+  background:var(--sidebar);border-right:1px solid var(--line);padding:26px 16px 60px;}
+.brand{font-weight:800;font-size:15px;padding:6px 10px 14px;letter-spacing:-.02em;}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:3px;}
+.nav-ch{margin-top:10px;}
+.nav-ch-link{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;padding:7px 10px;border-radius:7px;}
+.nav-ch-link:hover{background:#efefee;}
+.nav-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;}
+.nav-secs{display:flex;flex-direction:column;margin:2px 0 8px 18px;border-left:1px solid var(--line);}
+.nav-sec{font-size:12.5px;color:var(--muted);padding:5px 10px;border-left:2px solid transparent;margin-left:-1px;}
+.nav-sec:hover{color:var(--fg);}
+.nav-sec.active{color:var(--fg);font-weight:600;border-left-color:var(--fg);}
+.main{flex:1;min-width:0;padding:0 56px 120px;}
+.hero{padding:64px 0 30px;border-bottom:1px solid var(--line);margin-bottom:18px;}
+.hero h1{font-size:38px;font-weight:800;letter-spacing:-.03em;margin:0 0 14px;line-height:1.2;}
+.hero p{font-size:15.5px;color:var(--muted);margin:0 0 22px;max-width:660px;}
+.stats{display:flex;gap:10px;flex-wrap:wrap;}
+.stat{display:flex;align-items:baseline;gap:7px;background:var(--code-bg);border:1px solid var(--line);
+  border-radius:999px;padding:7px 15px;font-size:13px;color:var(--muted);}
+.stat b{font-size:15px;color:var(--fg);font-weight:800;}
+.chapter{padding-top:30px;}
+.ch-head{margin:40px 0 8px;}
+.ch-num{font-size:12px;font-weight:800;letter-spacing:.12em;}
+.ch-title{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800;letter-spacing:-.02em;margin:6px 0 8px;}
+.ch-bar{width:5px;height:26px;border-radius:3px;flex:0 0 5px;}
+.ch-sub{color:var(--muted);font-size:14.5px;margin:0 0 6px;max-width:680px;}
+.sec{padding-top:14px;}
+.sec-title{font-size:16.5px;font-weight:700;margin:30px 0 12px;letter-spacing:-.01em;padding-bottom:7px;border-bottom:1px solid var(--line);}
+.prose{font-size:14.5px;margin:12px 0;max-width:720px;}
+.prose code,.callout-body code,.concept-d code,.steps code,.m-row code,.qa-a code,.dig-body code,.proc code{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;}
+.step-head{font-size:14.5px;margin:22px 0 10px;max-width:720px;}
+.goals{background:#f8f9ff;border:1px solid #e6e8fb;border-radius:12px;padding:16px 20px;margin:14px 0;max-width:720px;}
+.goals-t{font-weight:800;font-size:14px;margin-bottom:8px;}
+.goals ul{margin:0;padding-left:20px;}
+.goals li{font-size:13.5px;margin:4px 0;}
+.why{background:#fffdf5;border:1px solid #f1e9cf;border-radius:12px;padding:16px 20px;margin:14px 0;max-width:720px;}
+.why-t{font-weight:800;font-size:14px;margin-bottom:6px;}
+.why p{margin:0;font-size:14px;}
+.callout{border-radius:10px;padding:14px 18px;margin:14px 0;max-width:720px;border:1px solid var(--line);border-left-width:4px;}
+.callout-head{font-weight:800;font-size:13.5px;margin-bottom:6px;}
+.callout-body{font-size:13.5px;}
+.callout.tip{background:#f0faf4;border-left-color:#22c55e;}
+.callout.warn{background:#fff6f0;border-left-color:#f97316;}
+.callout.info{background:#f0f7ff;border-left-color:#3b82f6;}
+.callout.key{background:#f7f0ff;border-left-color:#8b5cf6;}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d6d5d2;
+  border-radius:9px;padding:9px 16px;font-size:13.5px;font-weight:600;margin:8px 8px 8px 0;transition:.15s;}
+.linkbtn:hover{border-color:#9b9b97;background:var(--code-bg);}
+.check-list{list-style:none;padding:0;margin:12px 0;max-width:720px;}
+.check-list li{font-size:14px;padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--line);}
+.check-list li:before{content:"\2610";position:absolute;left:6px;top:6px;font-size:16px;color:var(--muted);}
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0;max-width:760px;}
+.concept{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:13px 15px;}
+.concept-t{font-weight:800;font-size:13.5px;margin-bottom:5px;}
+.concept-d{font-size:13px;color:#55524c;}
+.concept-d code{word-break:break-all;}
+.steps{margin:12px 0;padding-left:0;counter-reset:s;list-style:none;max-width:720px;}
+.steps li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--line);font-size:14px;}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;
+  background:#37352f;color:#fff;border-radius:50%;text-align:center;line-height:26px;font-size:13px;font-weight:700;}
+.steps li>b{display:block;margin-bottom:2px;}
+.steps li span{color:#55524c;font-size:13.5px;}
+.mistakes{margin:12px 0;max-width:720px;}
+.mistake{border:1px solid #f0d9d9;border-radius:10px;padding:12px 15px;margin:10px 0;background:#fffafa;}
+.m-sym{font-weight:700;font-size:13.5px;color:#c0392b;margin-bottom:7px;}
+.m-row{font-size:13px;margin:4px 0;padding-left:2px;}
+.m-tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#bbb;border-radius:5px;
+  padding:1px 7px;margin-right:7px;}
+.m-tag.fix{background:#22a06b;}
+.checks{margin:12px 0;max-width:720px;}
+.qa{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:#fff;}
+.qa summary{cursor:pointer;padding:11px 15px;font-size:13.8px;font-weight:600;list-style:none;}
+.qa summary:before{content:"\2753 ";}
+.qa[open] summary{border-bottom:1px solid var(--line);}
+.qa-a{padding:11px 15px;font-size:13.5px;color:#55524c;}
+.qa-a:before{content:"\2705 ";}
+.dig{border:1px solid #dde2f2;border-left:4px solid #6b7cff;border-radius:10px;margin:14px 0;max-width:760px;
+  background:linear-gradient(180deg,#fafbff,#fff);}
+.dig summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:13.5px;color:#3a45a8;list-style:none;}
+.dig summary::-webkit-details-marker{display:none;}
+.dig summary:after{content:"\25be";float:right;color:#9aa1cf;transition:.2s;}
+.dig[open] summary:after{transform:rotate(180deg);}
+.dig[open] summary{border-bottom:1px solid #e7eaf7;}
+.dig-body{padding:14px 16px;font-size:13.5px;line-height:1.8;color:#44464f;}
+.dig-body b{color:#2f3a96;}
+.codefold{margin:12px 0;max-width:840px;}
+.codefold>summary{cursor:pointer;list-style:none;padding:11px 15px;border:1px dashed #cfd3e6;border-radius:10px;
+  background:#f7f8fd;font-size:13px;font-weight:700;color:#4a4f74;}
+.codefold>summary::-webkit-details-marker{display:none;}
+.codefold>summary:before{content:"\1F4C4 ";}
+.codefold>summary:after{content:"  \25be";color:#aab;}
+.codefold[open]>summary:after{content:"  \25b4";}
+.codefold[open]>summary{border-style:solid;border-color:var(--line);border-bottom:none;
+  border-radius:10px 10px 0 0;background:var(--code-bg);}
+.codefold .fold-hint{font-weight:500;color:#9aa;}
+.codefold .block{margin:0;border-radius:0 0 10px 10px;}
+.pico-accent{background:linear-gradient(120deg,#5B6CF0,#E0568A);-webkit-background-clip:text;
+  background-clip:text;color:transparent;font-weight:900;}
+.brand-emoji{font-size:17px;}
+.pk{background:linear-gradient(120deg,#5B6CF0,#E0568A);color:#fff;font-weight:900;
+  border-radius:7px;padding:0 .26em;margin:0 .02em;}
+.block{border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;overflow:hidden;background:#fff;max-width:840px;}
+.block-head{display:flex;align-items:center;gap:9px;padding:9px 13px;background:var(--code-bg);border-bottom:1px solid var(--line);}
+.block-label{font-size:12.5px;font-weight:600;color:#55524c;flex:1;min-width:0;}
+.lang-tag{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--muted);
+  background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 7px;letter-spacing:.04em;}
+.copy-btn{font-family:var(--font);font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;
+  background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 11px;transition:.15s;flex:0 0 auto;}
+.copy-btn:hover{color:var(--fg);border-color:#d6d5d2;}
+.copy-btn.done{color:#0a7f54;border-color:#9bd9bd;background:#f0faf5;}
+.code-block pre{margin:0;padding:16px 18px;overflow-x:auto;background:#282c34;}
+.code-block code{font-family:var(--mono);font-size:13px;line-height:1.62;background:none;padding:0;color:#abb2bf;}
+.code-block .block-head{background:#21252b;border-bottom-color:#181b20;}
+.code-block .block-label{color:#c7cdd6;}
+.code-block .lang-tag{color:#9aa3b2;background:#2c313a;border-color:#3a4150;}
+.code-block .copy-btn{color:#aeb6c2;background:#2c313a;border-color:#3a4150;}
+.code-block .copy-btn:hover{color:#fff;border-color:#5a6275;}
+.code-block .copy-btn.done{color:#79e3b4;border-color:#2f6b4f;background:#1f3a2c;}
+footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;}
+.menu-btn{display:none;position:fixed;top:14px;left:14px;z-index:50;background:#fff;border:1px solid var(--line);
+  border-radius:9px;width:42px;height:42px;font-size:18px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.scrim{display:none;}
+
+.proc-wrap{max-width:760px;overflow-x:auto;margin:14px 0;}
+.proc{width:100%;border-collapse:collapse;font-size:13.5px;}
+.proc th,.proc td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+.proc th{background:var(--code-bg);font-weight:700;font-size:12.5px;color:#55524c;}
+.proc td b{font-weight:700;}
+.opt{font-size:11px;color:#a08;background:#fbeef6;border-radius:5px;padding:0 6px;margin-left:3px;}
+
+@media(max-width:920px){
+  .main{padding:0 22px 100px;}
+  .hero{padding-top:74px;}
+  .hero h1{font-size:30px;}
+  .menu-btn{display:block;}
+  .sidebar{position:fixed;left:0;top:0;z-index:45;transform:translateX(-100%);transition:.25s;box-shadow:0 0 40px rgba(0,0,0,.12);}
+  .sidebar.open{transform:none;}
+  .scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:44;}
+}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="메뉴">☰</button>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-emoji">🐣🤖</span> 피코 <span class="pk">AI</span>·<span class="pk">IoT</span> 9 프로젝트<small>Arm Education 교재 한국어판 · <span class="pico-accent">Pico 2 WH</span></small></div>
+    <div class="nav-ch"><a href="#start" class="nav-ch-link" data-target="start"><span class="nav-dot" style="background:#5B6CF0"></span>START. 시작하기 — 보드·펌웨어·도구</a><div class="nav-secs"><a href="#start-0" class="nav-sec" data-target="start-0">Explorer Base 한눈에</a></div></div><div class="nav-ch"><a href="#p1" class="nav-ch-link" data-target="p1"><span class="nav-dot" style="background:#E0568A"></span>PROJECT 1. 입력 → 상태 → 출력</a><div class="nav-secs"><a href="#p1-0" class="nav-sec" data-target="p1-0">핵심 개념</a><a href="#p1-1" class="nav-sec" data-target="p1-1">전체 코드</a><a href="#p1-2" class="nav-sec" data-target="p1-2">실수 &amp; 점검</a></div></div><div class="nav-ch"><a href="#p2" class="nav-ch-link" data-target="p2"><span class="nav-dot" style="background:#F59E0B"></span>PROJECT 2. 환경 데이터 표시</a><div class="nav-secs"><a href="#p2-0" class="nav-sec" data-target="p2-0">핵심 개념</a><a href="#p2-1" class="nav-sec" data-target="p2-1">전체 코드</a><a href="#p2-2" class="nav-sec" data-target="p2-2">실수 &amp; 점검</a></div></div><div class="nav-ch"><a href="#p3" class="nav-ch-link" data-target="p3"><span class="nav-dot" style="background:#22C55E"></span>PROJECT 3. 환경 데이터 분석</a><div class="nav-secs"><a href="#p3-0" class="nav-sec" data-target="p3-0">1) 피코에서 데이터 쌓기</a><a href="#p3-1" class="nav-sec" data-target="p3-1">2) PC에서 분석하기</a><a href="#p3-2" class="nav-sec" data-target="p3-2">점검</a></div></div><div class="nav-ch"><a href="#p4" class="nav-ch-link" data-target="p4"><span class="nav-dot" style="background:#3B82F6"></span>PROJECT 4. IoT의 &#x27;I&#x27; — 인터넷 연결</a><div class="nav-secs"><a href="#p4-0" class="nav-sec" data-target="p4-0">핵심 개념</a><a href="#p4-1" class="nav-sec" data-target="p4-1">전체 코드</a><a href="#p4-2" class="nav-sec" data-target="p4-2">실수 &amp; 점검</a></div></div><div class="nav-ch"><a href="#p5" class="nav-ch-link" data-target="p5"><span class="nav-dot" style="background:#8B5CF6"></span>PROJECT 5. 유한상태기계(FSM)</a><div class="nav-secs"><a href="#p5-0" class="nav-sec" data-target="p5-0">먼저 골격을 채워보기</a><a href="#p5-1" class="nav-sec" data-target="p5-1">완성본 &amp; 상태도</a><a href="#p5-2" class="nav-sec" data-target="p5-2">실수 &amp; 점검</a></div></div><div class="nav-ch"><a href="#p6" class="nav-ch-link" data-target="p6"><span class="nav-dot" style="background:#14B8A6"></span>PROJECT 6. 움직임 감지 — 9축 IMU</a><div class="nav-secs"><a href="#p6-0" class="nav-sec" data-target="p6-0">핵심 개념</a><a href="#p6-1" class="nav-sec" data-target="p6-1">전체 코드</a><a href="#p6-2" class="nav-sec" data-target="p6-2">점검</a></div></div><div class="nav-ch"><a href="#p7" class="nav-ch-link" data-target="p7"><span class="nav-dot" style="background:#06B6D4"></span>PROJECT 7. 거리 재기 — ToF 레이저</a><div class="nav-secs"><a href="#p7-0" class="nav-sec" data-target="p7-0">핵심 개념 &amp; 코드</a><a href="#p7-1" class="nav-sec" data-target="p7-1">점검</a></div></div><div class="nav-ch"><a href="#p8" class="nav-ch-link" data-target="p8"><span class="nav-dot" style="background:#EF4444"></span>PROJECT 8. 온디바이스 AI — 얼굴 인식</a><div class="nav-secs"><a href="#p8-0" class="nav-sec" data-target="p8-0">준비 — 2인 1팀 운영</a><a href="#p8-1" class="nav-sec" data-target="p8-1">전체 코드</a><a href="#p8-2" class="nav-sec" data-target="p8-2">실수 &amp; 점검</a></div></div><div class="nav-ch"><a href="#p9" class="nav-ch-link" data-target="p9"><span class="nav-dot" style="background:#D97706"></span>PROJECT 9. 캡스톤 — AI 새 모이통</a><div class="nav-secs"><a href="#p9-0" class="nav-sec" data-target="p9-0">1) 서보 다루기</a><a href="#p9-1" class="nav-sec" data-target="p9-1">2) 캡스톤 합치기</a><a href="#p9-2" class="nav-sec" data-target="p9-2">점검</a></div></div><div class="nav-ch"><a href="#apxa" class="nav-ch-link" data-target="apxa"><span class="nav-dot" style="background:#7b7872"></span>부록 A. 구매처·예산 (국내 기준)</a><div class="nav-secs"><a href="#apxa-0" class="nav-sec" data-target="apxa-0">부품별 구매처</a><a href="#apxa-1" class="nav-sec" data-target="apxa-1">예산 — 15팀(30명) 기준</a></div></div>
+  </aside>
+  <main class="main">
+    <header class="hero">
+      <h1>피코 2 WH로 만드는<br><span class="pk">AI</span>·<span class="pk">IoT</span> 9 프로젝트 🤖</h1>
+      <p>Arm Education의 <b>Raspberry Pi Pico Projects for Schools</b>(16~18세)를 <b><span class="pico-accent">Pico 2 WH</span> + Pimoroni Explorer Base</b> 기준으로 한국어화한 교재예요. 버튼·센서·데이터 분석·IoT·상태기계, 그리고 <b>온디바이스 AI 얼굴 인식</b>과 캡스톤(AI 새 모이통)까지 — 모든 코드를 <b>복사해 바로 실행</b>할 수 있습니다. 🌈</p>
+      <div class="stats">
+        <div class="stat"><b>9</b>개 프로젝트</div>
+        <div class="stat"><b>12</b>개 코드 블록</div>
+        <div class="stat"><b>나선형</b> 커리큘럼</div>
+      </div>
+    </header>
+    <div class="chapter" id="start"><div class="ch-head"><span class="ch-num" style="color:#5B6CF0">START</span><h2 class="ch-title"><span class="ch-bar" style="background:#5B6CF0"></span>시작하기 — 보드·펌웨어·도구</h2><p class="ch-sub">Pico 2 WH + Pimoroni Explorer Base를 켜고, Thonny로 첫 코드를 올리기까지.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>피코 2 W에 Pimoroni 펌웨어를 설치할 수 있다.</li><li>Explorer Base의 버튼·LCD·핀 배치를 안다.</li><li>Thonny로 코드를 업로드해 실행할 수 있다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>이 교재의 모든 센서·화면 코드는 Pimoroni 라이브러리에 기댑니다. 첫 단추(펌웨어)를 정확히 끼우면 이후 9개 프로젝트가 막힘없이 흘러갑니다.</p></div><div class="fw-card">
+  <div class="fw-top">
+    <div class="fw-info">
+      <span class="fw-badge">🔌 처음 한 번만 — 펌웨어 설치</span>
+      <h3 class="fw-title">Pimoroni MicroPython 펌웨어</h3>
+      <p class="fw-meta">Raspberry Pi <b>Pico 2&nbsp;W&nbsp;/&nbsp;WH</b> 전용 · 이 교재는 <b>picographics·breakout 센서 라이브러리</b>가 필요하므로 <b>일반 MicroPython이 아니라 Pimoroni 빌드</b>를 설치해야 합니다.</p>
+    </div>
+    <a class="dl-btn" href="https://github.com/pimoroni/pimoroni-pico-rp2350/releases" target="_blank" rel="noopener">⬇&nbsp;&nbsp;Pimoroni 펌웨어 받기</a>
+  </div>
+  <div class="fw-steps-wrap">
+    <div class="fw-steps-title">이렇게 설치해요 — 드래그 한 번이면 끝</div>
+    <ol class="fw-steps">
+      <li><b>BOOTSEL 버튼을 누른 채</b> 피코를 USB로 연결합니다. <span class="fw-dim">(버튼 먼저 누르고 꽂기)</span></li>
+      <li><code>RP2350</code> 이라는 USB 드라이브가 나타나면 버튼에서 손을 뗍니다.</li>
+      <li>릴리스에서 <b>pico 2 w / wireless</b> 이름이 붙은 <code>.uf2</code>를 <code>RP2350</code> 드라이브로 복사합니다.</li>
+      <li>자동 재부팅되면 설치 완료 — Thonny에서 코드를 올릴 수 있어요.</li>
+    </ol>
+  </div>
+  <p class="fw-note">⚠️ 일반 MicroPython <code>.uf2</code>를 설치하면 <code>import picographics</code>, <code>import breakout_bme68x</code> 등이 동작하지 않습니다. 반드시 <b>Pimoroni RP2350(Pico 2 W) 빌드</b>를 사용하세요. · 일부 센서(HuskyLens·VL53L1X·ICM20948)는 별도 라이브러리 <code>.py</code>를 피코에 함께 올려야 합니다.</p>
+</div><div class="goals" style="background:#f7fbff;border-color:#d9e8fb">
+  <div class="goals-t">🧰 팀별 준비물 (2인 1팀 기준)</div>
+  <ul>
+    <li><b>Raspberry Pi Pico 2 WH</b> — 헤더 납땜된 버전(WH)이라 바로 꽂기만 하면 됩니다.</li>
+    <li><b>Pimoroni Pico Explorer Base</b> — LCD·버튼·스피커·브레드보드 일체형 베이스보드(이 교재의 기본 무대).</li>
+    <li><b>BME688</b> 환경센서 (프로젝트 2·3·6)</li>
+    <li><b>HuskyLens</b> AI 카메라 (프로젝트 8·9) — <b>팀당 1대</b></li>
+    <li><b>서보모터·점퍼선</b> (프로젝트 9)</li>
+    <li><i>선택</i>: VL53L1X 거리센서(P7), ICM20948 9축 IMU(P6)</li>
+  </ul>
+  <p style="margin:8px 0 0;font-size:13px;color:#7b7872">정확한 구매처·가격·예산은 맨 아래 <b>부록 A</b>에 정리했어요.</p>
+</div><section class="sec" id="start-0"><h3 class="sec-title">Explorer Base 한눈에</h3><div class="concept-grid"><div class="concept"><div class="concept-t">버튼 A·B·X·Y</div><div class="concept-d">각각 <code>GP12·GP13·GP14·GP15</code>. 풀업이라 누르면 0.</div></div><div class="concept"><div class="concept-t">LCD 240×240</div><div class="concept-d"><code>DISPLAY_PICO_EXPLORER</code>로 접근. 영문·숫자 글꼴.</div></div><div class="concept"><div class="concept-t">I2C 센서</div><div class="concept-d"><code>SDA=GP20, SCL=GP21</code>. BME688·IMU·ToF 모두 여기로.</div></div><div class="concept"><div class="concept-t">내장 스피커·모터</div><div class="concept-d">부저(P9)와 모터 드라이버 내장.</div></div></div><div class="callout info"><div class="callout-head">ℹ️ 피코 2 WH로 충분합니다</div><div class="callout-body">Pico 2 WH는 Pico W와 핀 배치가 같아 Explorer Base에 그대로 꽂힙니다. RAM·속도는 오히려 2배 이상이라 데이터·AI 프로젝트에 여유롭습니다.</div></div></section></div><div class="chapter" id="p1"><div class="ch-head"><span class="ch-num" style="color:#E0568A">PROJECT 1</span><h2 class="ch-title"><span class="ch-bar" style="background:#E0568A"></span>입력 → 상태 → 출력</h2><p class="ch-sub">버튼을 누르면 LED가 20초 켜졌다 스스로 꺼진다 — &#x27;상태 변수&#x27;로 시간을 센다.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>디지털 입력(버튼)과 출력(LED)을 다룬다.</li><li>풀업(PULL_UP)이 왜 필요한지 설명할 수 있다.</li><li>변수로 시간을 세는 '상태' 개념을 익힌다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>단순 깜빡임이 아니라 '입력이 상태를 바꾸고, 상태가 출력을 만든다'는 모든 프로그램의 기본 골격을 첫 프로젝트에서 몸에 익힙니다.</p></div><section class="sec" id="p1-0"><h3 class="sec-title">핵심 개념</h3><div class="concept-grid"><div class="concept"><div class="concept-t">PULL_UP(풀업)</div><div class="concept-d">버튼을 안 누르면 1, 누르면 0. 전기적으로 '떠 있는' 입력을 안정시키는 장치.</div></div><div class="concept"><div class="concept-t">상태 변수</div><div class="concept-d"><code>countdown</code> 하나로 'LED를 몇 초 더 켤지'를 기억한다.</div></div><div class="concept"><div class="concept-t">무한 루프</div><div class="concept-d"><code>while True:</code> 안에서 매 순간 입력을 확인하고 출력을 갱신.</div></div></div><div class="callout key"><div class="callout-head">🔑 버튼은 &#x27;재충전&#x27; 스위치</div><div class="callout-body">누를 때마다 <code>countdown</code>을 20으로 되돌립니다. 그래서 켜져 있는 동안 다시 누르면 시간이 연장돼요.</div></div></section><section class="sec" id="p1-1"><h3 class="sec-title">전체 코드</h3><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 1 — 버튼으로 LED 20초 켜기</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 1 · 입력 → 상태 → 출력
+# 버튼을 누르면 LED가 20초 동안 켜졌다가 스스로 꺼진다.
+# 보드: Raspberry Pi Pico 2 WH + Pimoroni Pico Explorer Base
+from machine import Pin
+from utime import sleep
+
+# Explorer Base의 A 버튼 = GP12
+# PULL_UP(풀업): 안 누르면 1, 누르면 0 으로 읽힌다.
+button_a = Pin(12, Pin.IN, Pin.PULL_UP)
+
+# 피코 2 W 내장 LED (보드에 &quot;LED&quot;라는 이름의 핀)
+led = Pin(&quot;LED&quot;, Pin.OUT)
+
+ON, OFF = 1, 0
+TIME_FOR_LIGHT = 20      # LED를 켜둘 시간(초)
+countdown = 0            # 남은 시간을 세는 &#x27;상태 변수&#x27;
+
+while True:
+    if button_a.value() == 0:        # 버튼이 눌리면 (풀업이라 0 = 눌림)
+        countdown = TIME_FOR_LIGHT   # 카운터를 20으로 &#x27;재충전&#x27;
+        led.value(ON)                # LED 켜기
+
+    if countdown &gt; 0:                # 아직 시간이 남아 있으면
+        countdown -= 1               # 1초씩 줄이고
+        sleep(1)                     # 1초 기다린다
+    else:                            # 다 끝나면
+        led.value(OFF)               # LED 끄기
+        sleep(0.1)</code></pre></div></section><section class="sec" id="p1-2"><h3 class="sec-title">실수 &amp; 점검</h3><div class="mistakes"><div class="mistake"><div class="m-sym">❌ 버튼을 눌러도 반응이 없어요</div><div class="m-row"><span class="m-tag">원인</span>버튼 핀 번호가 틀렸거나 풀업을 안 줬다.</div><div class="m-row"><span class="m-tag fix">해결</span>Explorer Base의 A버튼은 <code>GP12</code>, <code>Pin.PULL_UP</code>으로 설정했는지 확인.</div></div><div class="mistake"><div class="m-sym">❌ LED가 안 켜져요</div><div class="m-row"><span class="m-tag">원인</span><code>Pin("LED")</code> 대신 숫자 핀을 썼다.</div><div class="m-row"><span class="m-tag fix">해결</span>피코 2 W 내장 LED는 문자열 <code>"LED"</code>로 지정합니다.</div></div></div><div class="checks"><details class="qa"><summary>왜 버튼을 안 눌렀는데 value()가 1인가요?</summary><div class="qa-a">풀업 저항이 핀을 평소 1(HIGH)로 끌어올려 두기 때문입니다. 누르면 GND와 연결돼 0이 됩니다.</div></details><details class="qa"><summary>20초를 30초로 바꾸려면?</summary><div class="qa-a"><code>TIME_FOR_LIGHT = 30</code> 한 줄만 고치면 됩니다.</div></details></div></section></div><div class="chapter" id="p2"><div class="ch-head"><span class="ch-num" style="color:#F59E0B">PROJECT 2</span><h2 class="ch-title"><span class="ch-bar" style="background:#F59E0B"></span>환경 데이터 표시</h2><p class="ch-sub">BME688로 온·습·기압을 읽어 LCD에 띄운다 — I2C와 화면 그리기 입문.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>I2C로 센서와 통신한다.</li><li>센서가 돌려주는 여러 값을 변수로 받는다.</li><li>PicoGraphics로 화면에 글자를 그린다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>눈에 보이지 않는 공기의 상태를 숫자로 '측정'하고 화면에 '표시'하는 순간, 피지컬 컴퓨팅의 핵심(센서→데이터→표현)이 손에 잡힙니다.</p></div><section class="sec" id="p2-0"><h3 class="sec-title">핵심 개념</h3><div class="concept-grid"><div class="concept"><div class="concept-t">I2C 주소</div><div class="concept-d">센서마다 고유 번호. BME688은 보통 <code>0x76</code>.</div></div><div class="concept"><div class="concept-t">튜플 언패킹</div><div class="concept-d"><code>t, h, p, *_ = bme.read()</code> — 7개 중 앞 4개만 받기.</div></div><div class="concept"><div class="concept-t">Pen(펜)</div><div class="concept-d">PicoGraphics는 색을 '펜'으로 만들어 글자·도형을 그린다.</div></div></div><div class="callout warn"><div class="callout-head">⚠️ LCD에는 한글이 안 나와요</div><div class="callout-body">내장 비트맵 글꼴은 영문·숫자만 지원합니다. 그래서 화면 라벨은 <code>Temp</code>처럼 영어로 쓰고, 한글은 셸 출력·주석에만 씁니다.</div></div></section><section class="sec" id="p2-1"><h3 class="sec-title">전체 코드</h3><div class="callout info"><div class="callout-head">ℹ️ 먼저 센서를 꽂으세요</div><div class="callout-body">BME688을 Explorer Base의 I2C(브레이크아웃) 자리에 연결합니다. SDA=GP20, SCL=GP21.</div></div><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 2 — 환경값을 LCD에 표시</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 2 · I2C 센서 + 화면
+# BME688 센서로 온도·습도·기압을 읽어 Explorer Base의 LCD에 표시한다.
+# 화면 글꼴은 영문/숫자만 지원하므로 라벨은 영어로 쓴다.
+from breakout_bme68x import BreakoutBME68x
+from pimoroni_i2c import PimoroniI2C
+from picographics import PicoGraphics, DISPLAY_PICO_EXPLORER
+import time
+
+display = PicoGraphics(display=DISPLAY_PICO_EXPLORER)
+i2c = PimoroniI2C(sda=20, scl=21)          # Explorer Base의 I2C 핀
+bme = BreakoutBME68x(i2c, address=0x76)    # 센서 주소 0x76
+
+BLACK = display.create_pen(0, 0, 0)
+WHITE = display.create_pen(255, 255, 255)
+CYAN  = display.create_pen(0, 200, 255)
+
+while True:
+    # 센서는 값 7개를 한 번에 돌려준다 → 앞 4개만 사용
+    temperature, pressure, humidity, gas, *_ = bme.read()
+
+    display.set_pen(BLACK)
+    display.clear()                         # 화면 지우기
+    display.set_pen(CYAN)
+    display.text(&quot;ENVIRONMENT&quot;, 10, 10, scale=2)
+    display.set_pen(WHITE)
+    display.text(&quot;Temp {:.1f} C&quot;.format(temperature), 10, 50, scale=3)
+    display.text(&quot;Humi {:.0f} %&quot;.format(humidity), 10, 100, scale=3)
+    display.text(&quot;Pres {:.0f} hPa&quot;.format(pressure / 100), 10, 150, scale=2)
+    display.update()                        # 화면 갱신
+
+    print(temperature, humidity, pressure)  # 셸에도 출력
+    time.sleep(1)</code></pre></div></section><section class="sec" id="p2-2"><h3 class="sec-title">실수 &amp; 점검</h3><div class="mistakes"><div class="mistake"><div class="m-sym">❌ &lt;code&gt;OSError&lt;/code&gt; / 센서를 못 찾아요</div><div class="m-row"><span class="m-tag">원인</span>I2C 주소가 다르거나 배선이 헐겁다.</div><div class="m-row"><span class="m-tag fix">해결</span>주소를 <code>0x77</code>로도 시도하고, SDA/SCL 핀과 케이블을 다시 확인.</div></div><div class="mistake"><div class="m-sym">❌ 화면이 까맣게만 나와요</div><div class="m-row"><span class="m-tag">원인</span><code>display.update()</code>를 빼먹었다.</div><div class="m-row"><span class="m-tag fix">해결</span>그리기 후 반드시 <code>update()</code>를 호출해야 화면에 반영됩니다.</div></div></div><div class="checks"><details class="qa"><summary>기압을 hPa로 바꾸려면?</summary><div class="qa-a">BME는 Pa로 주므로 100으로 나눕니다 — 코드의 <code>pressure/100</code>.</div></details></div></section></div><div class="chapter" id="p3"><div class="ch-head"><span class="ch-num" style="color:#22C55E">PROJECT 3</span><h2 class="ch-title"><span class="ch-bar" style="background:#22C55E"></span>환경 데이터 분석</h2><p class="ch-sub">피코로 CSV를 쌓고, PC의 Pandas·Matplotlib로 그래프를 그린다 — 풀스택 데이터 과학.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>센서값을 파일(CSV)로 저장한다.</li><li>피코의 파일을 PC로 내려받는다.</li><li>Pandas로 요약 통계를 내고 그래프를 그린다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>마이크로컨트롤러는 '수집', PC는 '분석'. 이 둘을 잇는 순간 학생은 진짜 데이터 과학의 파이프라인 전체를 경험합니다.</p></div><section class="sec" id="p3-0"><h3 class="sec-title">1) 피코에서 데이터 쌓기</h3><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 3-A — 60초간 CSV로 기록</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 3-A · 데이터 과학(수집)
+# 센서값을 1초마다 60번 읽어 피코 안에 CSV 파일로 저장한다.
+from breakout_bme68x import BreakoutBME68x
+from pimoroni_i2c import PimoroniI2C
+import time
+
+i2c = PimoroniI2C(sda=20, scl=21)
+bme = BreakoutBME68x(i2c, address=0x76)
+
+with open(&quot;environment.csv&quot;, &quot;w&quot;) as f:
+    f.write(&quot;count,temperature,pressure,humidity\n&quot;)   # 헤더(열 이름)
+    for count in range(60):                            # 60초 동안
+        temperature, pressure, humidity, *_ = bme.read()
+        line = &quot;{},{:.2f},{:.2f},{:.2f}&quot;.format(
+            count, temperature, pressure, humidity)
+        print(line)                                    # 진행 확인
+        f.write(line + &quot;\n&quot;)                           # 한 줄 저장
+        time.sleep(1)
+
+print(&quot;environment.csv 저장 완료! Thonny에서 PC로 내려받아 분석하세요.&quot;)</code></pre></div><div class="callout tip"><div class="callout-head">💡 파일 내려받기</div><div class="callout-body">Thonny의 파일 패널에서 피코의 <code>environment.csv</code>를 우클릭 → '이 컴퓨터에 저장'으로 PC로 가져옵니다.</div></div></section><section class="sec" id="p3-1"><h3 class="sec-title">2) PC에서 분석하기</h3><div class="callout warn"><div class="callout-head">⚠️ 이 코드는 피코가 아니라 PC에서!</div><div class="callout-body">Pandas·Matplotlib는 피코에 없습니다. PC 파이썬에서 <code>pip install pandas matplotlib</code> 후 실행하세요.</div></div><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 3-B — Pandas로 요약·그래프</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 3-B · 데이터 과학(분석)
+# ※ 이 코드는 &#x27;피코&#x27;가 아니라 &#x27;PC의 파이썬(Jupyter/IDLE)&#x27;에서 실행한다.
+#    먼저 environment.csv 를 피코에서 PC로 내려받아 같은 폴더에 둔다.
+#    설치: pip install pandas matplotlib
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv(&quot;environment.csv&quot;)     # 표로 읽어들이기
+
+print(df.describe())                    # 평균·최솟값·최댓값 요약 통계
+
+# 시간에 따른 온도 변화 그래프
+df.plot(x=&quot;count&quot;, y=&quot;temperature&quot;, marker=&quot;o&quot;)
+plt.title(&quot;Temperature over 60 seconds&quot;)
+plt.xlabel(&quot;seconds&quot;)
+plt.ylabel(&quot;temperature (C)&quot;)
+plt.grid(True)
+plt.show()</code></pre></div></section><section class="sec" id="p3-2"><h3 class="sec-title">점검</h3><div class="checks"><details class="qa"><summary>평균 온도는 어떻게 보나요?</summary><div class="qa-a"><code>df.describe()</code> 출력의 temperature 열 'mean' 행, 또는 <code>df['temperature'].mean()</code>.</div></details><details class="qa"><summary>측정 시간을 10분으로 늘리려면?</summary><div class="qa-a">로거의 <code>range(60)</code>을 <code>range(600)</code>으로 바꿉니다.</div></details></div></section></div><div class="chapter" id="p4"><div class="ch-head"><span class="ch-num" style="color:#3B82F6">PROJECT 4</span><h2 class="ch-title"><span class="ch-bar" style="background:#3B82F6"></span>IoT의 &#x27;I&#x27; — 인터넷 연결</h2><p class="ch-sub">피코 2 W가 와이파이에 붙고, 공개 API로 인터넷 데이터를 받아온다.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>피코 2 W를 와이파이에 연결한다.</li><li>HTTP GET 요청으로 데이터를 받는다.</li><li>JSON 응답에서 원하는 값을 꺼낸다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>센서로 모은 우리 데이터에, 인터넷의 방대한 공개 데이터를 더하면 프로젝트의 폭이 폭발적으로 넓어집니다. 그 출발이 '요청과 응답'입니다.</p></div><section class="sec" id="p4-0"><h3 class="sec-title">핵심 개념</h3><div class="concept-grid"><div class="concept"><div class="concept-t">STA 모드</div><div class="concept-d">피코가 공유기에 '접속하는' 단말이 되는 모드.</div></div><div class="concept"><div class="concept-t">HTTP GET</div><div class="concept-d">'이 주소의 데이터를 주세요'라는 가장 기본적인 인터넷 요청.</div></div><div class="concept"><div class="concept-t">JSON</div><div class="concept-d">인터넷이 데이터를 주고받는 표준 형식. 파이썬 딕셔너리처럼 다룬다.</div></div></div></section><section class="sec" id="p4-1"><h3 class="sec-title">전체 코드</h3><div class="callout warn"><div class="callout-head">⚠️ SSID·비밀번호를 본인 것으로</div><div class="callout-body">코드 맨 위 <code>SSID</code>, <code>PASSWORD</code>를 교실 와이파이 정보로 바꿔야 연결됩니다. (2.4GHz 권장)</div></div><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 4 — 와이파이 + 시각 API</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 4 · IoT의 &#x27;I&#x27; — 와이파이 접속 + 인터넷 요청
+# 피코 2 W가 와이파이에 붙고, 인터넷에서 현재 시각을 받아온다.
+import network
+import urequests
+import time
+from machine import Pin
+
+SSID = &quot;와이파이_이름&quot;          # 본인 와이파이 이름으로 교체
+PASSWORD = &quot;와이파이_비밀번호&quot;   # 비밀번호로 교체
+
+led = Pin(&quot;LED&quot;, Pin.OUT)        # 연결 상태를 LED로 표시
+
+def connect_wifi():
+    wlan = network.WLAN(network.STA_IF)   # 단말(STA) 모드
+    wlan.active(True)
+    wlan.connect(SSID, PASSWORD)
+    while not wlan.isconnected():          # 붙을 때까지 대기
+        print(&quot;와이파이 연결 중...&quot;)
+        time.sleep(0.5)
+    print(&quot;연결 완료! IP 주소:&quot;, wlan.ifconfig()[0])
+    led.on()                               # 성공하면 LED 켜기
+    return wlan
+
+connect_wifi()
+
+# 인터넷에서 현재 시각(UTC)을 받아오는 공개 API
+response = urequests.get(&quot;http://worldtimeapi.org/api/timezone/Asia/Seoul&quot;)
+print(&quot;응답 코드:&quot;, response.status_code)
+data = response.json()                     # JSON → 딕셔너리
+print(&quot;지금 서울 시각:&quot;, data[&quot;datetime&quot;])
+response.close()                           # 꼭 닫아 메모리 회수</code></pre></div></section><section class="sec" id="p4-2"><h3 class="sec-title">실수 &amp; 점검</h3><div class="mistakes"><div class="mistake"><div class="m-sym">❌ 계속 &#x27;연결 중...&#x27;만 떠요</div><div class="m-row"><span class="m-tag">원인</span>비밀번호 오타 또는 5GHz 전용 와이파이.</div><div class="m-row"><span class="m-tag fix">해결</span>비밀번호를 확인하고 2.4GHz SSID에 연결하세요. 피코 W는 2.4GHz만 지원.</div></div><div class="mistake"><div class="m-sym">❌ &lt;code&gt;response&lt;/code&gt;에서 멈춰요</div><div class="m-row"><span class="m-tag">원인</span>API 주소가 바뀌었거나 인터넷이 불안정.</div><div class="m-row"><span class="m-tag fix">해결</span>브라우저로 같은 주소를 열어보고, <code>response.close()</code>로 꼭 닫으세요.</div></div></div><div class="checks"><details class="qa"><summary>연결 성공을 어떻게 눈으로 아나요?</summary><div class="qa-a">성공 시 내장 LED가 켜지도록 했습니다. 셸에는 IP 주소가 찍힙니다.</div></details></div></section></div><div class="chapter" id="p5"><div class="ch-head"><span class="ch-num" style="color:#8B5CF6">PROJECT 5</span><h2 class="ch-title"><span class="ch-bar" style="background:#8B5CF6"></span>유한상태기계(FSM)</h2><p class="ch-sub">대학 CS 개념인 &#x27;상태기계&#x27;를 빈칸 골격으로 직접 설계한다 — 이 교재의 백미.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>상태(state)와 전이(transition)로 문제를 모델링한다.</li><li>골격 코드를 스스로 채워 완성한다.</li><li>버튼 중복 입력을 막는 법을 안다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>신호등·자판기·게임 등 세상의 수많은 장치가 '상태기계'입니다. 정답을 받기보다 직접 상태도를 코드로 옮기며 컴퓨팅 사고를 단련합니다.</p></div><section class="sec" id="p5-0"><h3 class="sec-title">먼저 골격을 채워보기</h3><div class="callout key"><div class="callout-head">🔑 정답을 먼저 보지 마세요</div><div class="callout-body">아래 골격의 주석을 코드로 채워 '도서관 입장 카운터'를 완성해 보세요. 막히면 그 다음 완성본과 비교합니다. <b>스스로 설계하는 과정</b>이 이 프로젝트의 핵심입니다.</div></div><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 5-A — FSM 골격(빈칸 채우기)</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 5-A · 유한상태기계(FSM) 골격  ※ 주석을 코드로 채워 완성하세요
+# 예시 상황: 도서관 &#x27;입장 카운터&#x27;
+#   START   → 시작 대기
+#   WAITING → 버튼이 눌리길 기다림
+#   COUNTING→ 들어온 사람 수를 셈
+from machine import Pin
+from utime import sleep
+
+button_y = Pin(15, Pin.IN, Pin.PULL_UP)   # Explorer Base의 Y 버튼 = GP15
+
+START, WAITING, COUNTING = 0, 1, 2
+state = START
+
+while True:
+    if state == START:
+        # 사람 수 변수 초기화 (count = 0)
+        # state = WAITING 으로 넘어가기
+        pass
+
+    elif state == WAITING:
+        # 만약 Y 버튼이 눌리면(value()==0)
+        #   → state = COUNTING 으로 전이
+        pass
+
+    elif state == COUNTING:
+        # 사람 수 1 증가시키고 화면/셸에 출력
+        # 버튼에서 손을 떼면 다시 state = WAITING
+        pass
+
+    sleep(0.05)</code></pre></div></section><section class="sec" id="p5-1"><h3 class="sec-title">완성본 &amp; 상태도</h3><details class="dig"><summary>🔬 더 알아보기 — 상태도(state diagram)</summary><div class="dig-body"><b>START</b> →(초기화)→ <b>WAITING</b> →(Y버튼 눌림)→ <b>COUNTING</b> →(손 뗌)→ <b>WAITING</b> … 세 상태가 화살표(전이)로 이어집니다. 각 화살표의 '조건'이 곧 <code>if</code> 문이 됩니다.</div></details><details class="codefold"><summary>프로젝트 5-B — FSM 완성본 <span class="fold-hint">· 31줄 · 펼쳐서 복사</span></summary><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 5-B — FSM 완성본</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 5-B · 유한상태기계(FSM) 완성본 — 도서관 입장 카운터
+from machine import Pin
+from utime import sleep
+
+button_y = Pin(15, Pin.IN, Pin.PULL_UP)   # Y 버튼 = GP15
+led = Pin(&quot;LED&quot;, Pin.OUT)
+
+START, WAITING, COUNTING = 0, 1, 2
+state = START
+count = 0
+
+while True:
+    if state == START:
+        count = 0
+        print(&quot;카운터 시작! Y 버튼을 누르면 1명 입장&quot;)
+        state = WAITING
+
+    elif state == WAITING:
+        led.off()
+        if button_y.value() == 0:          # 버튼이 눌리면
+            state = COUNTING               # 세는 상태로 전이
+
+    elif state == COUNTING:
+        count += 1                         # 한 명 입장
+        print(&quot;입장 인원:&quot;, count, &quot;명&quot;)
+        led.on()
+        while button_y.value() == 0:       # 손을 뗄 때까지 대기(중복 방지)
+            sleep(0.01)
+        state = WAITING                    # 다시 대기 상태로
+
+    sleep(0.02)</code></pre></div></details></section><section class="sec" id="p5-2"><h3 class="sec-title">실수 &amp; 점검</h3><div class="mistakes"><div class="mistake"><div class="m-sym">❌ 한 번 눌렀는데 숫자가 막 올라가요</div><div class="m-row"><span class="m-tag">원인</span>버튼을 누르고 있는 동안 COUNTING이 반복됐다.</div><div class="m-row"><span class="m-tag fix">해결</span>세고 난 뒤 <code>while button_y.value()==0</code>로 손 뗄 때까지 기다립니다(디바운스).</div></div></div><div class="checks"><details class="qa"><summary>상태를 하나 더(예: 종료) 추가하려면?</summary><div class="qa-a">상수 <code>FINISH = 3</code>을 만들고, 어떤 조건에서 그 상태로 전이할지 <code>elif state == FINISH:</code> 블록을 추가합니다.</div></details></div></section></div><div class="chapter" id="p6"><div class="ch-head"><span class="ch-num" style="color:#14B8A6">PROJECT 6</span><h2 class="ch-title"><span class="ch-bar" style="background:#14B8A6"></span>움직임 감지 — 9축 IMU</h2><p class="ch-sub">ICM20948로 가속도·자이로를 읽어 보드의 기울기와 움직임을 안다.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>9축 IMU가 무엇을 재는지 안다.</li><li>가속도 값으로 기울기를 판별한다.</li><li>여러 센서값을 묶어 의미를 만든다(센서 융합 입문).</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>스마트폰의 화면 회전, 게임 컨트롤러, 드론의 자세 제어가 모두 IMU에서 출발합니다. '움직임'을 숫자로 읽는 첫 경험입니다.</p></div><section class="sec" id="p6-0"><h3 class="sec-title">핵심 개념</h3><div class="concept-grid"><div class="concept"><div class="concept-t">가속도계</div><div class="concept-d">중력 방향을 포함한 가속을 잰다 → 기울기 판별에 사용.</div></div><div class="concept"><div class="concept-t">자이로</div><div class="concept-d">얼마나 빨리 '회전'하는지 각속도를 잰다.</div></div><div class="concept"><div class="concept-t">지자기</div><div class="concept-d">나침반처럼 방향(북쪽)을 잡는다. 합치면 9축.</div></div></div><div class="callout info"><div class="callout-head">ℹ️ 라이브러리 올리기</div><div class="callout-body"><code>breakout_icm20948</code>이 펌웨어에 없으면, Pimoroni 저장소의 라이브러리 <code>.py</code>를 피코에 함께 업로드하세요. 반환 형식(딕셔너리/튜플)은 올린 라이브러리에 맞춰 확인합니다.</div></div></section><section class="sec" id="p6-1"><h3 class="sec-title">전체 코드</h3><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 6 — IMU로 기울기 읽기</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 6 · 센서 융합 — 9축 IMU로 움직임/기울기 읽기
+# ICM20948: 가속도 3축 + 자이로 3축 + 지자기 3축
+# ※ 라이브러리(breakout_icm20948)가 펌웨어에 없으면, 해당 .py를 피코에 올린다.
+from breakout_icm20948 import BreakoutICM20948
+from pimoroni_i2c import PimoroniI2C
+import time
+
+i2c = PimoroniI2C(sda=20, scl=21)
+imu = BreakoutICM20948(i2c)
+
+while True:
+    data = imu.read()                 # 딕셔너리로 반환
+    ax, ay, az = data[&quot;accel&quot;]        # 가속도(중력 포함)
+    gx, gy, gz = data[&quot;gyro&quot;]         # 회전 속도
+
+    # 보드를 어느 쪽으로 기울였는지 간단 판별
+    if ax &gt; 0.3:
+        tilt = &quot;오른쪽으로 기울임&quot;
+    elif ax &lt; -0.3:
+        tilt = &quot;왼쪽으로 기울임&quot;
+    else:
+        tilt = &quot;수평&quot;
+
+    print(&quot;accel x={:.2f} y={:.2f} z={:.2f}  →  {}&quot;.format(ax, ay, az, tilt))
+    time.sleep(0.2)</code></pre></div></section><section class="sec" id="p6-2"><h3 class="sec-title">점검</h3><div class="checks"><details class="qa"><summary>'기울임' 기준값 0.3은 무엇인가요?</summary><div class="qa-a">가속도 x축 값의 임계값입니다. 더 민감하게 하려면 0.2로, 둔감하게 하려면 0.5로 바꿔 실험해 보세요.</div></details></div></section></div><div class="chapter" id="p7"><div class="ch-head"><span class="ch-num" style="color:#06B6D4">PROJECT 7</span><h2 class="ch-title"><span class="ch-bar" style="background:#06B6D4"></span>거리 재기 — ToF 레이저</h2><p class="ch-sub">VL53L1X로 빛의 &#x27;비행시간&#x27;을 이용해 4cm~4m 거리를 정밀하게 잰다.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>ToF 센서의 원리(빛의 왕복시간)를 안다.</li><li>거리값(mm)을 읽어 cm로 환산한다.</li><li>측정값을 막대로 시각화한다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>로봇의 충돌 회피, 자동문, 주차 보조가 모두 거리 센서로 작동합니다. '빛으로 거리를 잰다'는 물리를 직접 만져봅니다.</p></div><section class="sec" id="p7-0"><h3 class="sec-title">핵심 개념 &amp; 코드</h3><div class="concept-grid"><div class="concept"><div class="concept-t">ToF</div><div class="concept-d">Time of Flight. 쏜 빛이 되돌아오는 시간 × 빛의 속도 ÷ 2 = 거리.</div></div><div class="concept"><div class="concept-t">ranging 모드</div><div class="concept-d">1=단거리(빠름), 2=중거리, 3=장거리. 용도에 맞게 선택.</div></div></div><div class="callout info"><div class="callout-head">ℹ️ 라이브러리 필요</div><div class="callout-body"><code>VL53L1X</code> 라이브러리를 피코에 올린 뒤 실행하세요.</div></div><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 7 — ToF로 거리 측정 + 막대 시각화</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 7 · 물리 실험 — ToF 레이저로 거리 재기
+# VL53L1X: 빛이 왕복하는 &#x27;비행시간(Time of Flight)&#x27;으로 4cm~4m 거리 측정
+# ※ VL53L1X 라이브러리를 피코에 올린 뒤 실행한다.
+import VL53L1X
+from pimoroni_i2c import PimoroniI2C
+import time
+
+i2c = PimoroniI2C(sda=20, scl=21)
+tof = VL53L1X.VL53L1X(i2c)
+tof.open()
+tof.start_ranging(1)        # 1 = 단거리(빠르고 정확), 2 = 중거리, 3 = 장거리
+
+while True:
+    distance = tof.get_distance()      # 단위: mm
+    cm = distance / 10
+    bar = &quot;#&quot; * int(cm)                # 거리를 막대로 시각화
+    print(&quot;{:5.1f} cm  {}&quot;.format(cm, bar))
+    time.sleep(0.1)</code></pre></div></section><section class="sec" id="p7-1"><h3 class="sec-title">점검</h3><div class="checks"><details class="qa"><summary>손을 가까이 대면 막대가 어떻게 되나요?</summary><div class="qa-a">거리가 줄어 cm가 작아지고, <code>#</code> 막대도 짧아집니다. 거리를 길이로 '보이게' 만든 것입니다.</div></details></div></section></div><div class="chapter" id="p8"><div class="ch-head"><span class="ch-num" style="color:#EF4444">PROJECT 8</span><h2 class="ch-title"><span class="ch-bar" style="background:#EF4444"></span>온디바이스 AI — 얼굴 인식</h2><p class="ch-sub">HuskyLens로 클라우드 없이 보드 위에서 얼굴을 인식하고, 낯선 사람을 경보한다.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>AI 카메라로 얼굴을 학습·인식한다.</li><li>ID 0(미등록)과 등록 얼굴을 구분한다(분류).</li><li>시간 임계값으로 오탐을 줄인다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>AI가 꼭 거대한 서버에만 있는 건 아닙니다. 손바닥만 한 카메라가 '직접' 판단하는 엣지 AI를 체험하며, 분류와 임계값이라는 AI의 기본기를 익힙니다.</p></div><section class="sec" id="p8-0"><h3 class="sec-title">준비 — 2인 1팀 운영</h3><div class="callout tip"><div class="callout-head">💡 역할을 나누면 쉬워요</div><div class="callout-body">한 명은 Thonny에서 <b>코드 담당</b>, 한 명은 HuskyLens 본체 버튼으로 <b>얼굴 학습(learning) 담당</b>. HuskyLens를 [Face Recognition] 모드로 두고 우리 팀 얼굴을 ID 1·2로 등록하세요. 학습한 ID는 기기에 저장돼 다음 시간에도 재사용됩니다.</div></div><div class="callout info"><div class="callout-head">ℹ️ 연결·라이브러리</div><div class="callout-body">HuskyLens를 I2C(SDA=GP20, SCL=GP21)로 연결하고, <code>huskylib.py</code> 라이브러리를 피코에 올립니다. 함수명(<code>requestAll</code> 등)은 사용하는 라이브러리에 맞춰 확인하세요.</div></div></section><section class="sec" id="p8-1"><h3 class="sec-title">전체 코드</h3><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 8 — 얼굴 인식 + 낯선 사람 경보</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 8 · 온디바이스 AI — HuskyLens 얼굴 인식 + 경보
+# HuskyLens를 I2C로 연결(Explorer Base SDA=20, SCL=21).
+# 먼저 HuskyLens 본체에서 [Face Recognition] 모드로 우리 팀 얼굴을 &#x27;학습(learning)&#x27;시킨다.
+# ※ HuskyLens MicroPython 라이브러리(huskylib.py)를 피코에 올린 뒤 실행.
+from huskylib import HuskyLensLibrary
+from machine import Pin
+import time
+
+husky = HuskyLensLibrary(&quot;I2C&quot;)
+led = Pin(&quot;LED&quot;, Pin.OUT)
+led.off()
+
+UNKNOWN_LIMIT = 5          # 미등록 얼굴이 5초 이상 보이면 경보
+time_unknown = None        # 미등록 얼굴을 처음 본 시각
+
+print(&quot;얼굴 인식을 시작합니다. (ID 0 = 미등록 / ID 1,2... = 등록된 사람)&quot;)
+
+while True:
+    results = husky.requestAll()       # 화면에서 인식된 모든 대상
+    seen_unknown = False
+    for obj in results:
+        if obj.ID == 0:                # 0 = 학습되지 않은 얼굴
+            seen_unknown = True
+        else:
+            print(&quot;✅ 등록된 사용자 — ID&quot;, obj.ID)
+            led.off()
+            time_unknown = None
+
+    if seen_unknown:                   # 낯선 얼굴이 보이는 동안
+        if time_unknown is None:
+            time_unknown = time.time()
+        elif time.time() - time_unknown &gt;= UNKNOWN_LIMIT:
+            print(&quot;⚠️ 낯선 사람을 5초 이상 감지 — 경보!&quot;)
+            led.on()
+            time_unknown = None
+    else:
+        time_unknown = None
+
+    time.sleep(0.2)</code></pre></div></section><section class="sec" id="p8-2"><h3 class="sec-title">실수 &amp; 점검</h3><div class="mistakes"><div class="mistake"><div class="m-sym">❌ 등록한 사람도 ID 0으로 나와요</div><div class="m-row"><span class="m-tag">원인</span>학습이 제대로 안 됐거나 조명이 어둡다.</div><div class="m-row"><span class="m-tag fix">해결</span>밝은 곳에서 정면 얼굴로 다시 학습시키세요. HuskyLens 화면에 이름표(ID)가 떠야 정상.</div></div></div><div class="checks"><details class="qa"><summary>경보까지 5초를 기다리는 이유는?</summary><div class="qa-a">스쳐 지나간 얼굴까지 경보하면 오탐이 많습니다. '5초 이상 지속'이라는 임계값으로 진짜 상황만 거릅니다.</div></details></div></section></div><div class="chapter" id="p9"><div class="ch-head"><span class="ch-num" style="color:#D97706">PROJECT 9</span><h2 class="ch-title"><span class="ch-bar" style="background:#D97706"></span>캡스톤 — AI 새 모이통</h2><p class="ch-sub">서보 제어(P9)와 얼굴 인식(P8)을 합쳐, 침입자를 감지하면 뚜껑을 닫는 완성작.</p></div><div class="goals"><div class="goals-t">🎯 이 프로젝트를 마치면</div><ul><li>서보모터를 PWM 펄스폭으로 제어한다.</li><li>앞의 AI 인식과 액추에이터를 하나로 결합한다.</li><li>9개 프로젝트를 하나의 작품으로 수렴시킨다.</li></ul></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>흩어져 배운 센서·AI·구동을 '하나의 문제'로 묶는 캡스톤입니다. 감지→판단→행동의 완결 루프를 직접 만들며, 진짜 메이커가 됩니다.</p></div><section class="sec" id="p9-0"><h3 class="sec-title">1) 서보 다루기</h3><div class="concept-grid"><div class="concept"><div class="concept-t">PWM 50Hz</div><div class="concept-d">서보는 20ms 주기 신호를 받는다 → <code>servo.freq(50)</code>.</div></div><div class="concept"><div class="concept-t">펄스폭=각도</div><div class="concept-d">보통 0.5ms~2.5ms 펄스가 0~180도에 대응.</div></div></div><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 9-A — 서보 각도 제어</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 9-A · 액추에이터 — 서보모터 각도 제어
+# 서보는 PWM &#x27;펄스폭&#x27;으로 각도를 정한다(보통 0.5ms~2.5ms = 0~180도).
+from machine import Pin, PWM
+from utime import sleep
+
+servo = PWM(Pin(0))        # Explorer Base의 GP0 (브레드보드/그로브)
+servo.freq(50)             # 서보 표준 주파수 = 50Hz (20ms 주기)
+
+def set_angle(deg):
+    # 0~180도를 펄스폭(나노초)으로 변환
+    pulse_ns = int(500000 + (deg / 180) * 2000000)
+    servo.duty_ns(pulse_ns)
+
+while True:
+    set_angle(0);   sleep(1)   # 0도
+    set_angle(90);  sleep(1)   # 90도(가운데)
+    set_angle(180); sleep(1)   # 180도</code></pre></div></section><section class="sec" id="p9-1"><h3 class="sec-title">2) 캡스톤 합치기</h3><details class="dig"><summary>🔬 더 알아보기 — 감지 → 판단 → 행동 루프</summary><div class="dig-body"><b>감지</b>: HuskyLens가 대상의 ID를 읽는다 → <b>판단</b>: ID 0(미등록)=침입자(다람쥐) → <b>행동</b>: 서보로 뚜껑을 닫는다. 안전하면 다시 연다. 이 단순한 루프가 모든 자동화 기계의 본질입니다.</div></details><div class="block code-block"><div class="block-head"><span class="block-label">프로젝트 9-B — AI 새 모이통(캡스톤)</span><span class="lang-tag">PYTHON</span><button class="copy-btn" aria-label="복사">복사</button></div><pre><code class="language-python"># 프로젝트 9-B · 캡스톤 — &#x27;AI 새 모이통&#x27;
+# 앞 프로젝트를 모두 합친다: HuskyLens(AI·P8)로 침입자(다람쥐=미등록)를
+# 감지하면 서보(P9)로 모이통 뚜껑을 닫는다.
+from huskylib import HuskyLensLibrary
+from machine import Pin, PWM
+from utime import sleep
+
+husky = HuskyLensLibrary(&quot;I2C&quot;)
+servo = PWM(Pin(0)); servo.freq(50)
+led = Pin(&quot;LED&quot;, Pin.OUT)
+
+def lid(deg):                                  # 뚜껑 각도 제어
+    servo.duty_ns(int(500000 + (deg / 180) * 2000000))
+
+OPEN_ANGLE, CLOSED_ANGLE = 0, 120
+lid(OPEN_ANGLE)                                # 평소엔 열어둠
+print(&quot;AI 새 모이통 작동 시작 — 등록된 새(ID 1,2)만 환영, 미등록은 차단&quot;)
+
+while True:
+    results = husky.requestAll()
+    intruder = any(obj.ID == 0 for obj in results)   # 미등록 = 침입자(다람쥐)
+
+    if intruder:
+        print(&quot;🐿️ 침입자 감지 → 모이통 닫기&quot;)
+        lid(CLOSED_ANGLE)
+        led.on()
+    else:
+        lid(OPEN_ANGLE)                              # 안전하면 다시 열기
+        led.off()
+
+    sleep(0.5)</code></pre></div><div class="callout tip"><div class="callout-head">💡 우리만의 캡스톤으로 바꾸기</div><div class="callout-body">'다람쥐 차단'을 '등록된 사람만 서랍 열기', '특정 색이 보이면 분리수거함 회전' 등으로 바꿔보세요. 감지·판단·행동만 갈아끼우면 무한히 응용됩니다.</div></div></section><section class="sec" id="p9-2"><h3 class="sec-title">점검</h3><div class="checks"><details class="qa"><summary>뚜껑이 너무 많이/적게 닫혀요</summary><div class="qa-a"><code>CLOSED_ANGLE</code> 값(예: 120)을 줄이거나 늘려 실제 뚜껑 구조에 맞춥니다.</div></details></div></section></div><div class="chapter" id="apxa"><div class="ch-head"><span class="ch-num" style="color:#7b7872">부록 A</span><h2 class="ch-title"><span class="ch-bar" style="background:#7b7872"></span>구매처·예산 (국내 기준)</h2><p class="ch-sub">이 교재의 부품을 한국에서 어디서, 얼마에 사는지 — 15팀(2인 1팀) 기준 예산까지.</p></div><div class="why"><div class="why-t">💡 왜 배우나요?</div><p>교구는 '구할 수 있어야' 수업이 됩니다. 핵심 부품은 모두 국내(디바이스마트·아이씨뱅큐·엘레파츠)에서 조달 가능하며, 일부 Pimoroni 전용 센서만 대체가 필요합니다.</p></div><section class="sec" id="apxa-0"><h3 class="sec-title">부품별 구매처</h3><div class="proc-wrap"><table class="proc">
+<thead><tr><th>부품</th><th>쓰는 곳</th><th>국내 구매</th><th>가격(대략)</th></tr></thead>
+<tbody>
+<tr><td><b>Raspberry Pi Pico 2 WH</b></td><td>전 프로젝트</td><td><a class="ilink" href="https://www.devicemart.co.kr/" target="_blank" rel="noopener">디바이스마트·엘레파츠</a></td><td>9,000~12,000원</td></tr>
+<tr><td><b>Pico Explorer Base</b> (PIM550)</td><td>기본 무대</td><td><a class="ilink" href="https://www.devicemart.co.kr/goods/view?no=13226883" target="_blank" rel="noopener">디바이스마트</a></td><td>4만~5만원대</td></tr>
+<tr><td><b>BME688</b> 환경센서</td><td>P2·P3·(P6)</td><td><a class="ilink" href="https://www.devicemart.co.kr/goods/view?no=13923765" target="_blank" rel="noopener">디바이스마트</a></td><td>2만~3만원대</td></tr>
+<tr><td><b>HuskyLens</b> AI 카메라</td><td>P8·P9</td><td><a class="ilink" href="https://www.icbanq.com/P010372732" target="_blank" rel="noopener">아이씨뱅큐·11번가</a></td><td>약 78,000원</td></tr>
+<tr><td><b>서보모터(SG90)</b>·점퍼선</td><td>P9</td><td>디바이스마트·아무 곳</td><td>2,000~3,000원</td></tr>
+<tr><td>VL53L1X 거리센서 <span class="opt">(선택)</span></td><td>P7</td><td><a class="ilink" href="https://www.eleparts.co.kr/goods/brand?brand_code=7919" target="_blank" rel="noopener">엘레파츠 Pimoroni관</a> / 일반 호환모듈</td><td>5,000~2만원</td></tr>
+<tr><td>ICM20948 9축 IMU <span class="opt">(선택)</span></td><td>P6</td><td>엘레파츠 / 일반 호환모듈</td><td>1.5만~2.5만원</td></tr>
+</tbody></table></div><div class="callout warn"><div class="callout-head">⚠️ Pimoroni 전용 센서 2종 주의</div><div class="callout-body">VL53L1X·ICM20948의 Pimoroni '브레이크아웃 가든' 정품은 국내 재고가 들쭉날쭉합니다. 엘레파츠 Pimoroni관 주문 또는 <b>일반 호환모듈</b>로 대체하면 점퍼선 배선만 추가됩니다. 두 센서는 P6·P7에만 쓰여 입문~AI(P1~5, P8~9)에는 영향이 없습니다.</div></div></section><section class="sec" id="apxa-1"><h3 class="sec-title">예산 — 15팀(30명) 기준</h3><div class="concept-grid"><div class="concept"><div class="concept-t">입문 세트 (P1~4)</div><div class="concept-d">피코+Explorer Base+BME688 ≈ <b>6만~7만원/팀</b></div></div><div class="concept"><div class="concept-t">핵심 세트 (P1~5·P8·9)</div><div class="concept-d">+HuskyLens+서보 ≈ <b>13만원/팀</b></div></div><div class="concept"><div class="concept-t">풀세트 (P1~9)</div><div class="concept-d">+VL53L1X+IMU ≈ <b>15만~18만원/팀</b></div></div><div class="concept"><div class="concept-t">15팀 핵심 세트 총액</div><div class="concept-d">약 <b>195만원</b> (HuskyLens 15대 보유 시 약 78만원 절감)</div></div></div><div class="callout tip"><div class="callout-head">💡 알뜰 운영 팁</div><div class="callout-body">① HuskyLens는 P8 진입 시점에만 배포 ② VL53L1X·IMU는 시연용 2~3대만 ③ 단체 구매 시 디바이스마트/아이씨뱅큐 견적 문의 ④ 급하지 않으면 AliExpress 직구로 Explorer Base·센서 30~40% 절감(배송 2~3주).</div></div><a class="linkbtn" href="https://github.com/arm-university/RPi-Pico-projects-for-schools" target="_blank" rel="noopener">🔗 원전: Arm University · RPi-Pico-projects-for-schools (무료)</a></section></div>
+    <footer>
+      Raspberry Pi Pico 2 WH · Pimoroni Explorer Base · MicroPython · Thonny<br>
+      원전: <a class="ilink" href="https://github.com/arm-university/RPi-Pico-projects-for-schools" target="_blank" rel="noopener">Arm University — RPi-Pico-projects-for-schools</a> (자유 라이선스) · 한국어 각색본은 연수·수업에 자유롭게 활용하세요.
+    </footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>
+try{ if(window.hljs){ document.querySelectorAll('pre code').forEach(el=>{ try{hljs.highlightElement(el);}catch(e){} }); } }catch(e){}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.setAttribute('readonly','');
+  ta.style.position='fixed'; ta.style.top='-9999px';
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); return ok;
+}
+function flash(btn, msg, good){
+  btn.textContent=msg; if(good) btn.classList.add('done');
+  setTimeout(()=>{ btn.textContent='복사'; btn.classList.remove('done'); }, 1400);
+}
+document.querySelectorAll('.block').forEach(block=>{
+  const btn=block.querySelector('.copy-btn'); if(!btn) return;
+  btn.addEventListener('click', async ()=>{
+    const code=block.querySelector('code');
+    const text=code?code.textContent:'';
+    try{
+      if(navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(text); flash(btn,'복사됨',true);
+      }else{ const ok=fallbackCopy(text); flash(btn, ok?'복사됨':'복사 실패', ok); }
+    }catch(e){ const ok=fallbackCopy(text); flash(btn, ok?'복사됨':'복사 실패', ok); }
+  });
+});
+const sb=document.getElementById('sidebar'),scrim=document.getElementById('scrim'),mb=document.getElementById('menuBtn');
+function toggle(o){sb.classList.toggle('open',o);scrim.classList.toggle('show',o);}
+mb.addEventListener('click',()=>toggle(!sb.classList.contains('open')));
+scrim.addEventListener('click',()=>toggle(false));
+sb.addEventListener('click',e=>{if(e.target.closest('a')&&window.innerWidth<=920)toggle(false);});
+const secs=[...document.querySelectorAll('.sec, .chapter')];
+const links=new Map();
+document.querySelectorAll('.nav-sec,.nav-ch-link').forEach(a=>links.set(a.dataset.target,a));
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){
+    document.querySelectorAll('.nav-sec.active').forEach(x=>x.classList.remove('active'));
+    const l=links.get(e.target.id); if(l&&l.classList.contains('nav-sec'))l.classList.add('active');
+  }});
+},{rootMargin:'-10% 0px -80% 0px',threshold:0});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
