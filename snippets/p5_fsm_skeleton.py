@@ -1,30 +1,26 @@
 # 프로젝트 5-A · 유한상태기계(FSM) 골격  ※ 주석을 코드로 채워 완성하세요
-# 예시 상황: 도서관 '입장 카운터'
-#   START   → 시작 대기
-#   WAITING → 버튼이 눌리길 기다림
-#   COUNTING→ 들어온 사람 수를 셈
-from machine import Pin
-from utime import sleep
+# 주제: '소셜미디어 사용시간 모니터'
+#   START    → 시작 대기
+#   WAITING  → 15분이 지나길 기다림
+#   ENTERING → 어떤 SNS를 얼마나 썼는지 입력받아 저장
 
-button_y = Pin(15, Pin.IN, Pin.PULL_UP)   # Explorer Base의 Y 버튼 = GP15
-
-START, WAITING, COUNTING = 0, 1, 2
+# STATES
+START = 0
+WAITING = 1
+ENTERING = 2
 state = START
 
 while True:
     if state == START:
-        # 사람 수 변수 초기화 (count = 0)
-        # state = WAITING 으로 넘어가기
+        # 필요한 변수 초기화
+        # 만약 Y 버튼이 눌리면 → state = WAITING
         pass
-
     elif state == WAITING:
-        # 만약 Y 버튼이 눌리면(value()==0)
-        #   → state = COUNTING 으로 전이
+        # 시간 카운터 1 증가, 1초 대기
+        # 만약 카운터가 15분이면 → state = ENTERING
         pass
-
-    elif state == COUNTING:
-        # 사람 수 1 증가시키고 화면/셸에 출력
-        # 버튼에서 손을 떼면 다시 state = WAITING
+    elif state == ENTERING:
+        # 버튼으로 SNS 선택, 포텐셔미터로 사용시간 입력
+        # 파일에 저장
+        # 만약 Y 버튼이 눌리면 → 저장 후 state = WAITING
         pass
-
-    sleep(0.05)
