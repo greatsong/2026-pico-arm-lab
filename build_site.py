@@ -220,6 +220,17 @@ CHAPTERS = [
        {"type":"callout","kind":"info","title":"피코 2 WH로 충분합니다 (원전도 인정)",
         "html":"원전(2025년판)은 “Pico 2/2 W로도 대부분 동작하지만 집필 시점엔 2350용 Pimoroni 라이브러리가 개발 중”이라 적었습니다. 2026년 현재 Pimoroni RP2350 빌드가 나와 <b>Pico 2 WH로 전 프로젝트 가능</b>합니다. 핀 배치는 Pico W와 동일."},
      ]},
+     {"title":"이렇게 공부하세요 — 손 코딩 → 바이브 코딩","items":[
+       {"type":"text","html":"이 교재는 원전(Arm)의 <b>깊이 이해하기</b>와, 우리 교재의 <b>바이브 코딩(AI로 확장하기)</b>을 한 흐름으로 잇습니다. 각 프로젝트는 단순 기능이 아니라 <b>'우리 주변의 문제를 데이터로 탐구'</b>하는 작은 프로젝트예요. 아래 네 걸음을 반복하면 '복붙'이 아니라 '내 것'이 됩니다."},
+       {"type":"steps","items":[
+         {"t":"① 왜 만드는지 이해하기","d":"각 프로젝트의 '상황 설정(Setting the scene)'과 🌍 Global Goal을 먼저 읽습니다 — 무엇을, 왜 푸는지."},
+         {"t":"② 직접 타이핑하기","d":"전체 코드를 처음엔 복붙하지 말고 직접 쳐 보세요. 원전 말처럼 '근육기억'이 생깁니다(막히면 <b>복사</b> 버튼)."},
+         {"t":"③ 스스로 점검하기","d":"'자주 하는 실수'와 '스스로 점검'으로 정말 이해했는지 확인합니다 — 독학으로도 막히지 않게."},
+         {"t":"④ AI로 확장하기 (바이브 코딩)","d":"프로젝트마다 있는 🤖 '<b>AI 프롬프트</b>'를 복사해 Claude에게 주고, 내 아이디어로 코드를 키웁니다."},
+       ]},
+       {"type":"callout","kind":"key","title":"'직접 타이핑'과 '바이브 코딩'은 충돌이 아니라 순서예요",
+        "html":"원전은 “복사보다 타이핑이 이해를 만든다”고 합니다. 우리는 거기에 “이해했으면 AI로 날개를 단다(바이브 코딩)”를 더합니다. <b>먼저 손으로 익히고(①②③), 그다음 AI로 확장(④)</b> — 이 순서가 이 교재의 핵심입니다."},
+     ]},
    ]},
 
   # ---------- P1 ----------
@@ -301,6 +312,10 @@ CHAPTERS = [
          "30분마다 환기 알림을 울리고, 그 전후 집중도를 기록한다.",
        ]},
        {"type":"final","html":"Smart Citizen 같은 프로젝트는 전 세계 수천 개 센서로 환경을 측정해 정부에 압력을 넣습니다. 여러분이 만든 측정기도 <b>목표 13(기후 행동)</b>의 작은 한 점입니다."},
+       {"type":"check","items":[
+         {"q":"센서가 값 7개를 주는데 왜 4개만 받나요?","a":"<code>*_</code>가 나머지를 한 번에 받아 버립니다. 필요하면 변수명을 더 적어 꺼낼 수 있어요."},
+         {"q":"기압이 101325처럼 너무 커요.","a":"BME는 Pa 단위입니다. 100으로 나누면 hPa가 됩니다(<code>pressure/100</code>)."},
+       ]},
      ]},
    ]},
 
@@ -334,6 +349,10 @@ CHAPTERS = [
          "이동평균(rolling mean)으로 노이즈를 줄이고 추세선을 그린다.",
        ]},
        {"type":"final","html":"온도가 갑자기 튀는 지점은 보일러나 에어컨이 켜진 순간일 수 있습니다. 데이터로 가족에게 '문 닫기'를 설득하면 그게 <b>목표 13·7</b>의 실천입니다."},
+       {"type":"check","items":[
+         {"q":"평균 온도는 어떻게 보나요?","a":"<code>df.describe()</code>의 temperature 'mean' 행, 또는 <code>df['temperature'].mean()</code>."},
+         {"q":"왜 분석은 피코가 아니라 PC에서 하나요?","a":"Pandas·Matplotlib는 피코에 없습니다. 수집은 피코, 분석은 PC — 이게 데이터 과학의 기본 흐름이에요."},
+       ]},
      ]},
    ]},
 
@@ -369,6 +388,10 @@ CHAPTERS = [
          "ThingSpeak의 MATLAB 분석으로 야간 온도 추세선을 그린다.",
        ]},
        {"type":"final","html":"크라우드소싱한 대기 측정값은 정부가 오염을 줄이도록 압박할 수 있습니다(목표 13·7). 누가 이 데이터에 관심을 가질지 생각해 보세요."},
+       {"type":"check","items":[
+         {"q":"연결은 됐는데 응답에서 멈춰요.","a":"API 주소를 브라우저로 먼저 열어 확인하고, <code>response.close()</code>로 꼭 닫으세요. 피코는 메모리가 작습니다."},
+         {"q":"왜 https가 아니라 http 주소를 쓰나요?","a":"피코 W는 HTTPS를 기본 지원하지 않아 http 엔드포인트를 씁니다."},
+       ]},
      ]},
    ]},
 
@@ -388,8 +411,26 @@ CHAPTERS = [
        ]},
      ]},
      {"title":"개념 — 유한상태기계(FSM)","items":[
+       {"type":"raw","html":'''<div class="figure"><svg class="hw-svg" viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="유한상태기계를 자판기에 비유한 그림: 동전 기다림, 동전 있음, 음료 배출 세 상태">
+  <defs><marker id="fsmA" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#8b5cf6"/></marker></defs>
+  <rect x="24" y="46" width="180" height="62" rx="14" fill="#f3eefe" stroke="#cdbcf5"/>
+  <text x="114" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#5b3aa8">동전 기다림</text>
+  <text x="114" y="94" text-anchor="middle" font-size="11" fill="#8a7bbf">START</text>
+  <rect x="270" y="46" width="180" height="62" rx="14" fill="#f3eefe" stroke="#cdbcf5"/>
+  <text x="360" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#5b3aa8">동전 있음</text>
+  <text x="360" y="94" text-anchor="middle" font-size="11" fill="#8a7bbf">WAITING</text>
+  <rect x="516" y="46" width="180" height="62" rx="14" fill="#f3eefe" stroke="#cdbcf5"/>
+  <text x="606" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#5b3aa8">음료 배출</text>
+  <text x="606" y="94" text-anchor="middle" font-size="11" fill="#8a7bbf">ENTERING</text>
+  <line x1="204" y1="64" x2="270" y2="64" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#fsmA)"/>
+  <text x="237" y="40" text-anchor="middle" font-size="10.5" fill="#6d28d9" font-weight="700">동전 투입</text>
+  <line x1="450" y1="64" x2="516" y2="64" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#fsmA)"/>
+  <text x="483" y="40" text-anchor="middle" font-size="10.5" fill="#6d28d9" font-weight="700">버튼 누름</text>
+  <path d="M606 108 q0 40 -246 40 q-246 0 -246 -40" fill="none" stroke="#b9a8e8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#fsmA)"/>
+  <text x="360" y="156" text-anchor="middle" font-size="10.5" fill="#9a8bc7" font-weight="700">배출 끝 → 처음으로</text>
+</svg><p class="prose" style="margin:6px 0 0;font-size:13px;color:#7b7872">💡 <b>FSM은 자판기와 같아요.</b> 한 번에 '한 상태'에만 있고, <b>정해진 사건</b>(동전·버튼)으로만 다음 상태로 넘어갑니다. 우리 프로젝트도 똑같이 START→WAITING→ENTERING으로만 움직여요.</p></div>'''},
        {"type":"dig","title":"상태도(state diagram)",
-        "html":"<b>START</b> →(Y 누름)→ <b>WAITING</b> →(15분 경과)→ <b>ENTERING</b> →(Y 누름·저장)→ <b>WAITING</b>. 세 상태가 화살표(전이)로 이어지고, 각 화살표의 '조건'이 곧 <code>if</code> 문이 됩니다. 신호등·자판기도 같은 원리예요."},
+        "html":"<b>START</b> →(Y 누름)→ <b>WAITING</b> →(15분 경과)→ <b>ENTERING</b> →(Y 누름·저장)→ <b>WAITING</b>. 세 상태가 화살표(전이)로 이어지고, 각 화살표의 '조건'이 곧 <code>if</code> 문이 됩니다."},
        {"type":"concept","items":[
          {"t":"아날로그/ADC","d":"포텐셔미터는 연속값 → <code>ADC(Pin(26))</code>로 0~65535 읽기."},
          {"t":"map_value","d":"0~65535를 0~15(분)로 변환하는 직접 만든 함수."},
@@ -412,6 +453,10 @@ CHAPTERS = [
          "기분(좋음/보통/나쁨)을 함께 저장해 사용시간과 상관을 본다.",
        ]},
        {"type":"final","html":"테스트 데이터는 쉬는 날 수집돼 사용량이 높게 나왔습니다. 결론을 보고 스스로 조절하는 것 — 그게 <b>목표 3(건강과 웰빙)</b>의 실천입니다. 덤으로 포텐셔미터는 낡은 장난감에서 떼어 쓸 수 있어요(전자폐기물 줄이기)."},
+       {"type":"check","items":[
+         {"q":"포텐셔미터 값이 0~65535인데 왜 0~15로 바꾸나요?","a":"사람이 읽기 쉬운 '분' 단위로 매핑하려고요. <code>map_value</code>가 범위를 바꿔 줍니다."},
+         {"q":"버튼을 한 번 눌렀는데 여러 번 토글돼요.","a":"루프가 너무 빨라 같은 누름을 여러 번 읽습니다. <code>sleep</code>으로 잠깐 쉬거나 '뗄 때까지 대기'를 넣으세요."},
+       ]},
      ]},
    ]},
 
@@ -445,6 +490,10 @@ CHAPTERS = [
          "하루 물 사용량을 추정해 절약 목표를 세운다.",
        ]},
        {"type":"final","html":"아는 것이 힘입니다. 사용을 '보이게' 만들면 줄일 수 있고, 그것이 곧 <b>목표 6(깨끗한 물과 위생)</b>입니다."},
+       {"type":"check","items":[
+         {"q":"WHO_AM_I가 0xEA가 아니면요?","a":"배선과 주소(0x68)를 확인하세요. 다른 IMU이거나 연결 불량일 수 있습니다."},
+         {"q":"가속도를 왜 16384로 나누나요?","a":"기본 ±2g 범위에서 raw 값을 g 단위로 환산하는 배율입니다."},
+       ]},
      ]},
    ]},
 
@@ -479,6 +528,12 @@ CHAPTERS = [
          "낙하산 재질·크기·무게를 바꿔 항력계수를 추정한다.",
        ]},
        {"type":"final","html":"저가 센서로 정밀 측정이 가능해지면 제조 전반의 비용과 낭비가 줄어듭니다. 이것이 <b>목표 9(산업·혁신·인프라)</b>로 가는 한 걸음입니다."},
+       {"type":"mistakes","items":[
+         {"sym":"거리가 엉뚱하게 나와요","cause":"센서 앞 보호필름을 안 뗐다.","fix":"운송용 보호필름을 떼고 다시 측정하세요."},
+       ]},
+       {"type":"check","items":[
+         {"q":"ranging 모드 1·2·3 차이는?","a":"1=단거리(빠르고 정확), 2=중거리, 3=장거리. 측정 거리에 맞게 고릅니다."},
+       ]},
      ]},
    ]},
 
@@ -523,6 +578,10 @@ CHAPTERS = [
          "Pico Explorer 버튼을 누르면 새 얼굴을 학습하도록 만든다(라이브러리의 learn 명령).",
        ]},
        {"type":"final","html":"마이크로컨트롤러가 AI를 직접 돌리는 시대입니다. 얼굴 인식의 <b>윤리적 쟁점</b>(사생활·오인식·편향)도 함께 토론해 보세요. 좋은 쪽으로 쓰면 <b>목표 9</b>의 혁신이 됩니다."},
+       {"type":"check","items":[
+         {"q":"command_request()가 빈 리스트면?","a":"화면에 인식된 얼굴이 없다는 뜻입니다."},
+         {"q":"왜 face[4]가 ID인가요?","a":"각 얼굴은 값 5개(위치 4개+ID)이고, 5번째(index 4)가 ID입니다. 0=미등록, 1·2…=학습된 얼굴."},
+       ]},
      ]},
    ]},
 
@@ -568,6 +627,10 @@ CHAPTERS = [
          "웹 서버를 띄워 '먹이 얼마 남았는지'를 실시간으로 본다.",
        ]},
        {"type":"final","html":"이 책은 기술로 '좋은 영향'을 주는 법을 보여줬습니다. 낭비(특히 전자폐기물)를 줄이고, 틀을 벗어난 발상으로 문제를 푸는 것 — 그것이 <b>목표 9</b>를 향해 산업과 인프라를 혁신하면서 지구를 지키는 길입니다."},
+       {"type":"check","items":[
+         {"q":"왜 책은 캡스톤 코드를 안 주나요?","a":"문제 분해와 FSM 설계를 스스로 해보라는 의도예요. 우리 코드는 '한 예시'일 뿐, 마음껏 바꿔도 됩니다."},
+         {"q":"서보가 덜/더 닫혀요.","a":"<code>duty_ns</code> 값(1000000~2000000)을 실제 뚜껑 구조에 맞게 조절하세요."},
+       ]},
      ]},
    ]},
 
@@ -828,7 +891,7 @@ footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:v
   <main class="main">
     <header class="hero">
       <h1>피코 2 WH로 만드는<br><span class="pk">AI</span>·<span class="pk">IoT</span> 9 프로젝트 🤖</h1>
-      <p>Arm Education의 <b>Raspberry Pi Pico W projects for schools</b>(76쪽 교재) 본문·코드·<b>UN Global Goals</b> 연계를 직접 읽고, <b><span class="pico-accent">Pico 2 WH</span> + Pimoroni Explorer Base</b> 기준으로 한국어화했어요. 환경센서·데이터분석·IoT·상태기계, 그리고 <b>온디바이스 AI 얼굴 인식</b>과 캡스톤(새 vs 다람쥐 모이통)까지 — 모든 코드를 <b>복사해 바로 실행</b>할 수 있습니다. 🌈</p>
+      <p>Arm Education의 <b>Raspberry Pi Pico W projects for schools</b>(76쪽 교재) 본문·코드·<b>UN Global Goals</b> 연계를 직접 읽고, <b><span class="pico-accent">Pico 2 WH</span> + Pimoroni Explorer Base</b> 기준으로 한국어화했어요. 주변 문제를 데이터로 <b>탐구</b>하고, 직접 타이핑해 이해한 뒤 <b>AI 프롬프트로 확장하는 바이브 코딩</b>까지 — 환경센서·데이터분석·IoT·상태기계·온디바이스 AI를 모두 <b>복사해 바로 실행</b>할 수 있습니다. 🌈</p>
       <div class="stats">
         <div class="stat"><b>/*NCH*/</b>개 프로젝트</div>
         <div class="stat"><b>/*NCODE*/</b>개 코드 블록</div>
